@@ -56,15 +56,15 @@ nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove
 
 // Apps I've built. Screenshots live in assets/projects/.
 const APPS = [
- {name:"Mama's Lending App", status:"Live, in daily use", live:true,
+ {name:"Yette's Lending App", status:"Live, in daily use", live:true,
   what:"A loan management web app for my mother's small lending business, used every day on her phone.",
   points:["Tracks borrowers, loans, payment schedules, payments, expenses, and cash and GCash on hand",
-          "Works out installments, interest, and overdue charges automatically, so no more manual computing",
+          "Works out installments, interest, and overdue charges for her, and she decides whether to charge each overdue fee",
           "Built from her real business rules, gathered by talking through worked examples with her"],
   stack:["React","TypeScript","Supabase (PostgreSQL)","Cloudflare","Git & GitHub","PWA"],
   shots:[["lending-home.webp","Home: money on hand (cash and GCash) and today's totals at a glance"],
          ["lending-loans.webp","Loans still being paid, with the balance left and the next due date"],
-         ["lending-pay-grace.webp","Recording a payment: the app adds the overdue charge automatically when a payment is late"],
+         ["lending-pay-grace.webp","Recording a payment: the app works out the overdue charge when a payment is late"],
          ["lending-loan-detail.webp","Loan details: amount, interest, total to repay, and what is still left to pay"],
          ["lending-reports.webp","Reports: payments received, interest collected, loans given, and expenses for any period"],
          ["lending-borrowers.webp","Borrower list with each person's payday schedule"],
@@ -74,7 +74,7 @@ const APPS = [
   detail:[["The problem","My mother ran her lending business on paper and mental math. Working out installments, interest, and late charges took time and was easy to get wrong, and it was hard to know how much money was out at any moment."],
    ["What it does",["Records borrowers, loans, and every payment, and keeps cash and GCash balances up to date",
      "Creates the payment schedule automatically (1-month loan = 2 payments, 2-month loan = 4)",
-     "Computes overdue charges by days late, and applies each payment in the right order: overdue charge, then interest, then principal",
+     "Computes overdue charges by days late (she chooses whether to charge them), and applies each payment in the right order: overdue charge, then interest, then principal",
      "Handles renewals (deducts the remaining balance from the new loan) and early or agreed full settlement",
      "Shows today's and this month's totals, plus reports for any date range",
      "Lets her fix a number or cancel a wrong entry, while keeping a history of every change",
