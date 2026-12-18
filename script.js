@@ -165,28 +165,7 @@ const APPS = [
    ["What it does",["A small always-on-top widget showing usage left this session",
      "A dashboard with weekly usage, reset times, pace estimates, history charts, and insights",
      "Local history (exportable to CSV) and a reminder before my plan renews",
-     "Designed to support other AI tools like ChatGPT and Gemini later"]]]},
- {name:"Classical Cryptanalysis Lab", status:"Completed, public on GitHub", live:true,
-  what:"A Python project that cracks three classic ciphers using only the scrambled text, with every answer tested and verified.",
-  points:["Finds the secret key for Caesar, Vigenère, and repeating-key XOR ciphers by itself",
-          "Spots the patterns of English, like which letters are most common",
-          "26 automated tests and a benchmark anyone can rerun for the same results"],
-  stack:["Python","pytest","Git & GitHub"],
-  shots:[["cryptolab-demo.webp","Cracking a Vigenère cipher step by step: find the key length, then the key \"kraken\""],
-         ["cryptolab-tests.webp","All 26 automated tests passing, including tests for bugs I found and fixed"],
-         ["cryptolab-benchmark.webp","Benchmark on fresh random keys: how often each attack finds the exact key, by text length"]],
-  note:"Code and README are public on GitHub.",
-  detail:[["Why I built it","I wanted to learn the basics of cryptanalysis hands-on, and to show how I work: test everything, make results reproducible, and be honest about limits."],
-   ["What it does",["Caesar: tries all 26 shifts and keeps the one that reads most like English",
-     "Vigenère: uses the index of coincidence to find the key length, then cracks each column like a Caesar cipher",
-     "Repeating-key XOR: cracks each key byte separately and keeps the shortest key that works",
-     "Checks every answer twice: it must re-encrypt to the exact ciphertext and read as real English"]],
-   ["What testing caught",["The first version failed 5 of 24 tests: it trusted the single best score and picked wrong key lengths",
-     "A live demo then showed the key \"kraken\" being mistaken for \"kra\", and my verification check wrongly said the answer was fine",
-     "I fixed both and added tests so these bugs can't come back"]],
-   ["Results",["Finds the exact key 20 out of 20 times for all three ciphers on 400-character messages",
-     "Works less well on very short messages (4 of 20 for Vigenère at 100 characters), and the README explains why"]],
-   ["See the code",'<a href="https://github.com/edwardxgarcia/classical-cryptanalysis-lab" target="_blank" rel="noopener">github.com/edwardxgarcia/classical-cryptanalysis-lab</a>']]}
+     "Designed to support other AI tools like ChatGPT and Gemini later"]]]}
 ];
 
 (function(){
