@@ -165,7 +165,25 @@ const APPS = [
    ["What it does",["A small always-on-top widget showing usage left this session",
      "A dashboard with weekly usage, reset times, pace estimates, history charts, and insights",
      "Local history (exportable to CSV) and a reminder before my plan renews",
-     "Designed to support other AI tools like ChatGPT and Gemini later"]]]}
+     "Designed to support other AI tools like ChatGPT and Gemini later"]]]},
+ {name:"StorIQ", status:"Phase 1 complete", live:true,
+  what:"A Windows app that shows where my storage goes across all my drives, and helps me clean up safely.",
+  points:["Scans a whole drive and sorts every file by type: games, apps, videos, documents and more",
+          "Shows the biggest folders and the top 100 biggest files",
+          "Marks every big file Safe, Caution or Protected before anything can be deleted"],
+  stack:["Tauri","Rust","React","TypeScript","Recharts"],
+  shots:[["storiq-overview.webp","Overview: every drive's size, used and free space, and SSD or HDD type"],
+         ["storiq-drive-report.webp","Drive report: breakdown by type and the largest folders"],
+         ["storiq-largest-files.webp","Largest files with a safety rating for each (file names blurred for privacy)"],
+         ["storiq-safety-menu.webp","Right-click menu in light theme: Cut and Delete are turned off for protected files"]],
+  detail:[["Why I built it","My drives kept filling up with games and apps, and I wanted to see what was taking the space without risking deleting something important."],
+   ["What it does",["Lists all drives with capacity, used and free space, and SSD or HDD type",
+     "Scans a drive read-only, with live progress and a cancel button",
+     "Sorts files into 12 categories. Folder rules (like a Steam library) come before file extensions",
+     "Rates each large file Safe, Caution or Protected, with the reason. It detects game launchers, installed programs, Windows files, game saves, OneDrive files and files in use",
+     "Deletes only to the Recycle Bin, after a confirmation. Protected files can't be selected, and every file is checked again before deleting",
+     "Right-click to open, show in folder, cut, copy, copy path or see properties, like in File Explorer",
+     "Dark and light modes with four color themes, and everything stays on the PC"]]]}
 ];
 
 (function(){
