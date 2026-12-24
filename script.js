@@ -57,10 +57,10 @@ nav.addEventListener("click",e=>{if(e.target.tagName==="A"){nav.classList.remove
 // Apps I've built. Screenshots live in assets/projects/.
 const APPS = [
  {name:"Yette's Lending App", status:"Live, in daily use", live:true,
-  what:"A loan management web app for my mother's small lending business, used daily on her phone.",
+  what:"A loan management web app for a small, family-run lending business, used daily on the owner's phone.",
   points:["Tracks borrowers, loans, payments, expenses, and cash and GCash on hand",
-          "Works out installments, interest, and overdue charges, and she decides whether to charge each one",
-          "Built from her real business rules"],
+          "Works out installments, interest, and overdue charges, and the owner decides whether to charge each one",
+          "Built from the owner's real business rules"],
   stack:["React","TypeScript","Supabase (PostgreSQL)","Cloudflare","Git & GitHub","PWA"],
   shots:[["lending-home.webp","Home: cash and GCash on hand, plus today's totals"],
          ["lending-loans.webp","Active loans with balance left and next due date"],
@@ -71,7 +71,7 @@ const APPS = [
          ["lending-phone-home.webp","On a phone, it installs like an app (PWA)"],
          ["lending-phone-pay-grace.webp","Recording a payment on a phone"]],
   note:"Screenshots use made-up demo borrowers. No real customer data.",
-  detail:[["The problem","My mother ran her lending business on paper and mental math. Working out installments, interest, and late charges was slow and easy to get wrong."],
+  detail:[["The problem","The owner ran the lending business on paper and mental math. Working out installments, interest, and late charges was slow and easy to get wrong."],
    ["What it does",["Records borrowers, loans, and every payment, and keeps cash and GCash balances current",
      "Creates payment schedules automatically (1-month loan = 2 payments, 2-month loan = 4)",
      "Applies each payment in order: overdue charge, then interest, then principal. She decides whether to charge late fees",
