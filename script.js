@@ -246,9 +246,6 @@ document.documentElement.classList.add("js");
   function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.transform="scaleX("+(m>0?scrollY/m:0)+")";
     const tl=document.querySelector(".timeline");if(tl){const r=tl.getBoundingClientRect();tl.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight*0.6-r.top)/r.height)));}}
   let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;onScroll();});},{passive:true});onScroll();
-  const links=[...document.querySelectorAll("nav a")];
-  const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+e.target.id));}),{rootMargin:"-45% 0px -50% 0px"});
-  document.querySelectorAll("main section[id]").forEach(s=>so.observe(s));
 })();
 
 // Backup for visitors whose email app does not open: copy the address or open Gmail.
@@ -283,4 +280,33 @@ document.documentElement.classList.add("js");
   function label(){const dark=root.getAttribute("data-theme")==="dark";if(btn){btn.innerHTML=dark?sun:moon;btn.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");btn.title=dark?"Light mode":"Dark mode";}}
   if(btn){btn.addEventListener("click",()=>{const next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("theme",next)}catch(e){}label();});}
   label();
+})();
+
+// One section at a time: the menu and tile links switch the view instantly instead of scrolling.
+(function(){
+  const views=[...document.querySelectorAll("main > section[id]")];
+  const ids=views.map(v=>v.id);
+  const links=[...document.querySelectorAll("nav a")];
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if("scrollRestoration" in history) history.scrollRestoration="manual";
+  function show(id,focus){
+    if(!ids.includes(id)) id="home";
+    views.forEach(v=>{const on=v.id===id||(v.id==="contact"&&id!=="contact"&&id!=="home");v.hidden=!on;});
+    const cur=document.getElementById(id);
+    if(!reduce){cur.classList.remove("view-in");void cur.offsetWidth;cur.classList.add("view-in");}
+    links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")==="#"+id));
+    window.scrollTo(0,0);requestAnimationFrame(()=>window.scrollTo(0,0));
+    if(focus){const h=cur.querySelector("h1,h2");if(h){h.setAttribute("tabindex","-1");h.focus({preventScroll:true});}}
+    dispatchEvent(new Event("scroll"));
+  }
+  document.addEventListener("click",e=>{
+    const a=e.target.closest('a[href^="#"]');if(!a)return;
+    const id=a.getAttribute("href").slice(1);if(!ids.includes(id))return;
+    e.preventDefault();
+    if(location.hash!=="#"+id) history.pushState(null,"","#"+id);
+    show(id,true);
+  });
+  addEventListener("popstate",()=>show(location.hash.slice(1),false));
+  show(location.hash.slice(1),false);
+  addEventListener("load",()=>setTimeout(()=>window.scrollTo(0,0),0));
 })();
