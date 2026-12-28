@@ -7,9 +7,8 @@
 <title>Edward Moncera | Technical Virtual Assistant and Administrative Support</title>
 <meta name="description" content="Portfolio of Edward Moncera: technical virtual assistant and administrative support with experience in documentation, task tracking, spreadsheets, and clear communication.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-serif-4-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -25,13 +24,13 @@
       <p class="title">Technical Virtual Assistant</p>
       <p class="openbadge"><span class="dot"></span>Open to remote roles</p>
     </div>
-    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
   <div class="socials">
     <a href="mailto:edwardmoncera2026@gmail.com?subject=Hello%20Edward" aria-label="Email Edward"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
     <a href="https://www.linkedin.com/in/edward-moncera/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
     <a href="https://github.com/edwardxgarcia" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
     <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
   <nav id="nav" aria-label="Main">
     <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
@@ -55,13 +54,14 @@
     <div>
       <h1>Organized admin. <span>Reliable tech.</span></h1>
       <p class="lede">I help busy business owners and teams stay organized and on top of their work. With IT support experience and apps I've built myself, I handle both the admin and the tech side, so you can focus on what matters.</p>
+      <p class="cta"><a class="btn" href="#contact">Get in touch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a> <a class="btn ghost" href="#apps">View my work</a></p>
     </div>
-    <p class="cta"><a class="btn ghost" href="#apps">View my work</a> <a class="btn" href="#contact">Get in touch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
   </div>
 
   <div class="tools tile">
     <p class="tools-h"><span>Daily drivers</span>Tools I work with</p>
-    <ul>
+    <div class="marquee"><div class="track">
+      <ul>
       <li><img src="assets/logos/excel.png" alt="" width="22" height="22">Excel</li>
       <li><img src="assets/logos/microsoft-365.png" alt="" width="22" height="22">Microsoft 365</li>
       <li><img src="assets/logos/teams.svg" alt="" width="22" height="22">Teams</li>
@@ -72,7 +72,20 @@
       <li><img src="assets/logos/zoom.svg" alt="" width="22" height="22">Zoom</li>
       <li><img src="assets/logos/asana.svg" alt="" width="22" height="22">Asana</li>
       <li><img src="assets/logos/trello.svg" alt="" width="22" height="22">Trello</li>
-    </ul>
+      </ul>
+      <ul aria-hidden="true">
+      <li><img src="assets/logos/excel.png" alt="" width="22" height="22">Excel</li>
+      <li><img src="assets/logos/microsoft-365.png" alt="" width="22" height="22">Microsoft 365</li>
+      <li><img src="assets/logos/teams.svg" alt="" width="22" height="22">Teams</li>
+      <li><img src="assets/logos/google-workspace.png" alt="" width="22" height="22">Google Workspace</li>
+      <li><img src="assets/logos/claude.png" alt="" width="22" height="22">Claude</li>
+      <li><img src="assets/logos/servicenow.png" alt="" width="22" height="22">ServiceNow</li>
+      <li><img src="assets/logos/slack.svg" alt="" width="22" height="22">Slack</li>
+      <li><img src="assets/logos/zoom.svg" alt="" width="22" height="22">Zoom</li>
+      <li><img src="assets/logos/asana.svg" alt="" width="22" height="22">Asana</li>
+      <li><img src="assets/logos/trello.svg" alt="" width="22" height="22">Trello</li>
+      </ul>
+    </div></div>
   </div>
 
   <div class="bento">
@@ -80,6 +93,12 @@
       <div class="t-col">
         <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Apps I built</h2>
         <p class="ts">Real apps built with Claude as my coding partner, most of them solving a problem my family or I had.</p>
+        <ul class="checks">
+          <li>Built from the owner's real business rules</li>
+          <li>Every change tested on practice data first</li>
+          <li>Comes with a simple user guide</li>
+        </ul>
+        <p class="also">Also built</p>
         <ul class="pills"><li>FROST</li><li>LinkHub</li><li>CozySpace</li><li>Claude Usage Monitor</li><li>StorIQ</li></ul>
         <a class="more" href="#apps">See all 6 apps →</a>
       </div>
@@ -100,10 +119,10 @@
     <article class="tile glance" aria-label="Quick facts">
       <h2 class="th">At a glance</h2>
       <dl>
-        <div><dt><span data-count="40">40</span>+</dt><dd>support requests handled daily</dd></div>
-        <div><dt><span data-count="850">850</span>+</dt><dd>computers set up in total</dd></div>
-        <div><dt><span data-count="540">540</span>+</dt><dd>weekend IT projects completed</dd></div>
-        <div><dt><span data-count="6">6</span></dt><dd>apps built, one used daily in a small business</dd></div>
+        <div><dt><span data-count="40">40</span>+</dt><dd>requests handled daily</dd></div>
+        <div><dt><span data-count="850">850</span>+</dt><dd>computers set up</dd></div>
+        <div><dt><span data-count="540">540</span>+</dt><dd>weekend IT projects</dd></div>
+        <div><dt><span data-count="6">6</span></dt><dd>apps built and shipped</dd></div>
       </dl>
     </article>
 
@@ -112,7 +131,8 @@
       <div class="cred">
         <span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span>
         <strong>BS Information Technology</strong>
-        <span>STI College Las Piñas · Graduated 2024</span>
+        <span>STI College Las Piñas</span>
+        <span>Class of 2024</span>
       </div>
       <div class="hands"><p>Hands-on IT</p><ul class="pills"><li>Active Directory</li><li>ServiceNow</li><li>Windows setup</li><li>Microsoft 365 admin</li><li>Basic networking</li></ul></div>
     </article>
@@ -160,9 +180,19 @@
 
 <section id="about" class="panel">
   <h2>About me</h2>
+  <div class="about">
+  <div class="about-text">
   <p>I’m a Technical Virtual Assistant who brings structure to busy workflows: updated records, tracked tasks, and follow-ups that don’t get missed. In my last role as a Desktop Support Engineer, I handled 40+ requests a day and followed up until each one was closed. I’m looking for a remote role as a Virtual Assistant, Administrative Assistant, or Admin Project Coordinator.</p>
   <p>I also build my own tools with AI-assisted development. My loan management app is used every day in a small, family-run lending business. I gathered the owner's rules step by step, tested every change on practice data, and wrote a simple user guide.</p>
   <p>I work comfortably in Microsoft 365, Excel, Google Workspace, and ServiceNow, and I use Claude and ChatGPT for drafting and research, always checking the results myself. I bring a practical mindset, attention to detail, and a calm approach when challenges come up.</p>
+  </div>
+  <dl class="facts">
+    <div><dt>Based in</dt><dd>Philippines, working remotely</dd></div>
+    <div><dt>Open to</dt><dd>Virtual Assistant, Administrative Assistant, Admin Project Coordinator</dd></div>
+    <div><dt>Main tools</dt><dd>Microsoft 365, Excel, Google Workspace, ServiceNow</dd></div>
+    <div><dt>Education</dt><dd>BS Information Technology, 2024</dd></div>
+  </dl>
+  </div>
 </section>
 
 <section id="services" class="panel">
@@ -175,9 +205,9 @@
     <article class="card"><p class="num">04</p><h3>Task and project coordination</h3><p>Task trackers, deadline monitoring, and action items.</p></article>
     <article class="card"><p class="num">05</p><h3>Documentation and SOPs</h3><p>Step-by-step guides and organized reference materials.</p></article>
     <article class="card"><p class="num">06</p><h3>Back-office and operations support</h3><p>Recordkeeping, workflow tracking, and general operations help.</p></article>
-    <article class="card tech"><p class="tag">Technical</p><h3>Tech setup and troubleshooting</h3><p>Account, device, and app setup, everyday troubleshooting, and ticket and asset tracking.</p></article>
-    <article class="card tech"><p class="tag">Technical</p><h3>Everyday tools support</h3><p>Staying organized in the tools you already use, like Microsoft 365, Excel, Google Workspace, Slack, Zoom, Asana, and Trello.</p></article>
-    <article class="card tech"><p class="tag">Technical</p><h3>AI-assisted research and drafting</h3><p>Faster drafts, summaries, and research with Claude and ChatGPT, always reviewed by me.</p></article>
+    <article class="card tech"><p class="num">07<span class="tag">Technical</span></p><h3>Tech setup and troubleshooting</h3><p>Account, device, and app setup, everyday troubleshooting, and ticket and asset tracking.</p></article>
+    <article class="card tech"><p class="num">08<span class="tag">Technical</span></p><h3>Everyday tools support</h3><p>Staying organized in the tools you already use, like Microsoft 365, Excel, Google Workspace, Slack, Zoom, Asana, and Trello.</p></article>
+    <article class="card tech"><p class="num">09<span class="tag">Technical</span></p><h3>AI-assisted research and drafting</h3><p>Faster drafts, summaries, and research with Claude and ChatGPT, always reviewed by me.</p></article>
   </div>
 </section>
 
