@@ -37,7 +37,9 @@ function table(rows){
 }
 const modal=$("#modal");
 $("#projects").innerHTML=PROJECTS.map((p,i)=>`<article class="card"><p class="tag">Demonstration project</p><h3>${p.title}</h3><p>${p.desc}</p><button class="btn ghost" data-i="${i}">View sample</button></article>`).join("");
-$("#projects").addEventListener("click",async e=>{
+const sl=$("#sampleLinks");
+if(sl) sl.innerHTML=PROJECTS.map((p,i)=>`<button type="button" data-i="${i}"><span>${p.title}</span><b>${p.file.endsWith(".csv")?"CSV":"DOC"}</b></button>`).join("");
+async function openSample(e){
   const b=e.target.closest("button[data-i]"); if(!b) return;
   const p=PROJECTS[b.dataset.i];
   $("#mTitle").textContent=p.title;
@@ -47,7 +49,9 @@ $("#projects").addEventListener("click",async e=>{
   modal.showModal();
   try{const t=await getText(p.file); box.innerHTML=p.file.endsWith(".csv")?table(parseCSV(t)):`<pre>${esc(t)}</pre>`;}
   catch{box.textContent="The preview needs the site to be served online (for example on GitHub Pages). You can still download the file.";}
-});
+}
+$("#projects").addEventListener("click",openSample);
+if(sl) sl.addEventListener("click",openSample);
 modal.querySelector(".close").onclick=()=>modal.close();
 modal.addEventListener("click",e=>{if(e.target===modal)modal.close();});
 const menu=document.querySelector(".menu"),nav=$("#nav");
@@ -224,7 +228,7 @@ const APPS = [
 document.documentElement.classList.add("js");
 (function(){
   const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const targets=document.querySelectorAll(".hero > *, .hero .glance div, section h2, .sub, #about p, .card, .logos li, .chips, .timeline > li, .steps li, .contact p, .note");
+  const targets=document.querySelectorAll(".intro, .tile, .glance dl div, .panel > h2, .sub, #about p, .card, .logos li, .chips, .timeline > li, .steps li, .contact, .note");
   targets.forEach(el=>{
     el.classList.add("reveal");
     const sibs=[...el.parentNode.children].filter(c=>c.classList.contains("reveal")||c===el);
@@ -238,8 +242,8 @@ document.documentElement.classList.add("js");
   document.querySelectorAll(".reveal").forEach(el=>io.observe(el));
   function count(el){const end=+el.dataset.count,t0=performance.now(),d=1400;
     cancelAnimationFrame(el._raf);(function f(t){const p=Math.min((t-t0)/d,1);el.textContent=Math.round(end*(1-Math.pow(1-p,3)));if(p<1)el._raf=requestAnimationFrame(f);})(t0);}
-  const bar=document.querySelector(".progress"),top=document.querySelector(".top");
-  function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;bar.style.transform="scaleX("+(m>0?scrollY/m:0)+")";top.classList.toggle("scrolled",scrollY>10);
+  const bar=document.querySelector(".progress");
+  function onScroll(){const m=document.documentElement.scrollHeight-innerHeight;if(bar)bar.style.transform="scaleX("+(m>0?scrollY/m:0)+")";
     const tl=document.querySelector(".timeline");if(tl){const r=tl.getBoundingClientRect();tl.style.setProperty("--p",Math.max(0,Math.min(1,(innerHeight*0.6-r.top)/r.height)));}}
   let tk=false;addEventListener("scroll",()=>{if(tk)return;tk=true;requestAnimationFrame(()=>{tk=false;onScroll();});},{passive:true});onScroll();
   const links=[...document.querySelectorAll("nav a")];
@@ -271,15 +275,12 @@ document.documentElement.classList.add("js");
   addEventListener("scroll",()=>{if(!tk){tk=true;requestAnimationFrame(s);}},{passive:true});s();
 })();
 
-// Theme toggle (hologram dark by default, light optional) and cursor glow.
+// Theme toggle: light by default, dark optional. The choice is remembered.
 (function(){
   const root=document.documentElement,btn=document.getElementById("themeBtn");
-  function label(){const light=root.getAttribute("data-theme")==="light";if(btn){btn.textContent=light?"Hologram mode":"Light mode";btn.setAttribute("aria-label",light?"Switch to hologram dark theme":"Switch to light theme");}}
-  if(btn){btn.addEventListener("click",()=>{const next=root.getAttribute("data-theme")==="light"?"holo":"light";root.setAttribute("data-theme",next);try{localStorage.setItem("theme",next)}catch(e){}label();});}
+  const moon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg>';
+  const sun='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
+  function label(){const dark=root.getAttribute("data-theme")==="dark";if(btn){btn.innerHTML=dark?sun:moon;btn.setAttribute("aria-label",dark?"Switch to light theme":"Switch to dark theme");btn.title=dark?"Light mode":"Dark mode";}}
+  if(btn){btn.addEventListener("click",()=>{const next=root.getAttribute("data-theme")==="dark"?"light":"dark";root.setAttribute("data-theme",next);try{localStorage.setItem("theme",next)}catch(e){}label();});}
   label();
-  if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&matchMedia("(pointer:fine)").matches){
-    const g=document.createElement("div");g.className="glow";g.setAttribute("aria-hidden","true");document.body.appendChild(g);
-    let x=innerWidth/2,y=innerHeight/4,tk=false;
-    addEventListener("pointermove",e=>{x=e.clientX;y=e.clientY;if(!tk){tk=true;requestAnimationFrame(()=>{tk=false;g.style.transform="translate3d("+x+"px,"+y+"px,0)";});}},{passive:true});
-  }
 })();

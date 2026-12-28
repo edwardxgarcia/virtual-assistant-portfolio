@@ -3,68 +3,185 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="light"?"light":"holo")}catch(e){document.documentElement.setAttribute("data-theme","holo")}</script>
+<script>try{var t=localStorage.getItem("theme");document.documentElement.setAttribute("data-theme",t==="dark"||t==="holo"?"dark":"light")}catch(e){document.documentElement.setAttribute("data-theme","light")}</script>
 <title>Edward Moncera | Technical Virtual Assistant and Administrative Support</title>
 <meta name="description" content="Portfolio of Edward Moncera: technical virtual assistant and administrative support with experience in documentation, task tracking, spreadsheets, and clear communication.">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <div class="progress" aria-hidden="true"></div>
-<header class="top">
-  <a class="brand" href="#home">Edward Moncera</a>
-  <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
-  <nav id="nav" aria-label="Main">
-    <a href="#about">About</a><a href="#services">Services</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#apps">Apps I built</a><a href="#work">Work samples</a><a href="#packages">Packages</a><a href="#workflow">Workflow</a><a href="#contact">Contact</a>
-  </nav>
-  <button class="theme" id="themeBtn" type="button" aria-label="Switch color theme">Light mode</button>
-</header>
-<main id="main">
-<section id="home" class="hero wrap">
-  <figure class="photo" id="photo"><img src="assets/photo.jpg" alt="Portrait of Edward Moncera" width="360" height="450" onerror="this.parentNode.remove()"></figure>
-  <div>
-    <p class="openbadge"><span class="dot"></span>Open to remote roles</p>
-    <h1>Edward Moncera</h1>
-    <p class="role">Technical Virtual Assistant | Administrative Support | Project Coordination</p>
-    <p class="lede">I help busy business owners and teams stay organized and on top of their work. With IT support experience and apps I've built myself, I handle both the admin and the tech side, so you can focus on what matters.</p>
-    <p class="cta"><a class="btn" href="#work">View my work</a> <a class="btn ghost" href="#contact">Contact me</a></p>
+<div class="shell">
+
+<aside class="side">
+  <div class="profile">
+    <img class="avatar" src="assets/photo.jpg" alt="Portrait of Edward Moncera" width="120" height="120" onerror="this.remove()">
+    <div class="who">
+      <p class="name">Edward Moncera</p>
+      <p class="title">Technical Virtual Assistant</p>
+      <p class="openbadge"><span class="dot"></span>Open to remote roles</p>
+    </div>
+    <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
   </div>
-  <aside class="glance" aria-label="Quick facts">
-    <h2>At a glance</h2>
-    <dl>
-      <div><dt><span data-count="40">40</span>+</dt><dd>support requests handled daily</dd></div>
-      <div><dt><span data-count="850">850</span>+</dt><dd>computers set up in total</dd></div>
-      <div><dt><span data-count="540">540</span>+</dt><dd>weekend IT projects completed</dd></div>
-      <div><dt><span data-count="6">6</span></dt><dd>apps built, one used daily in a real small business</dd></div>
-    </dl>
-  </aside>
+  <div class="socials">
+    <a href="mailto:edwardmoncera2026@gmail.com?subject=Hello%20Edward" aria-label="Email Edward"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+    <a href="https://www.linkedin.com/in/edward-moncera/" target="_blank" rel="noopener" aria-label="LinkedIn profile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"/></svg></a>
+    <a href="https://github.com/edwardxgarcia" target="_blank" rel="noopener" aria-label="GitHub profile"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg></a>
+    <button class="theme" id="themeBtn" type="button" aria-label="Switch to dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></svg></button>
+  </div>
+  <nav id="nav" aria-label="Main">
+    <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
+    <a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>About</a>
+    <a href="#services"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg>Services</a>
+    <a href="#skills"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>Skills &amp; tools</a>
+    <a href="#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Apps I built</a>
+    <a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>Work samples</a>
+    <a href="#experience"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>Experience</a>
+    <a href="#packages"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg>Packages</a>
+    <a href="#workflow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h6"/></svg>How I work</a>
+    <a href="#contact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Contact</a>
+  </nav>
+  <p class="copy">© 2026 Edward Moncera</p>
+</aside>
+
+<main id="main">
+
+<section id="home" class="hero">
+  <div class="intro">
+    <div>
+      <h1>Organized admin. <span>Reliable tech.</span></h1>
+      <p class="lede">I help busy business owners and teams stay organized and on top of their work. With IT support experience and apps I've built myself, I handle both the admin and the tech side, so you can focus on what matters.</p>
+    </div>
+    <p class="cta"><a class="btn ghost" href="#apps">View my work</a> <a class="btn" href="#contact">Get in touch <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+
+  <div class="tools tile">
+    <p class="tools-h"><span>Daily drivers</span>Tools I work with</p>
+    <ul>
+      <li><img src="assets/logos/excel.png" alt="" width="22" height="22">Excel</li>
+      <li><img src="assets/logos/microsoft-365.png" alt="" width="22" height="22">Microsoft 365</li>
+      <li><img src="assets/logos/teams.svg" alt="" width="22" height="22">Teams</li>
+      <li><img src="assets/logos/google-workspace.png" alt="" width="22" height="22">Google Workspace</li>
+      <li><img src="assets/logos/claude.png" alt="" width="22" height="22">Claude</li>
+      <li><img src="assets/logos/servicenow.png" alt="" width="22" height="22">ServiceNow</li>
+      <li><img src="assets/logos/slack.svg" alt="" width="22" height="22">Slack</li>
+      <li><img src="assets/logos/zoom.svg" alt="" width="22" height="22">Zoom</li>
+      <li><img src="assets/logos/asana.svg" alt="" width="22" height="22">Asana</li>
+      <li><img src="assets/logos/trello.svg" alt="" width="22" height="22">Trello</li>
+    </ul>
+  </div>
+
+  <div class="bento">
+    <article class="tile s2 t-apps">
+      <div class="t-col">
+        <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>Apps I built</h2>
+        <p class="ts">Real apps built with Claude as my coding partner, most of them solving a problem my family or I had.</p>
+        <ul class="pills"><li>FROST</li><li>LinkHub</li><li>CozySpace</li><li>Claude Usage Monitor</li><li>StorIQ</li></ul>
+        <a class="more" href="#apps">See all 6 apps →</a>
+      </div>
+      <a class="t-shot" href="#apps">
+        <span class="shotbox"><img src="assets/projects/lending-home.webp" alt="Yette's Lending App home screen" loading="lazy"><span class="live">Live, in daily use</span></span>
+        <span class="cap"><strong>Yette's Lending App</strong> · loan management for a small, family-run lending business, used daily on the owner's phone.</span>
+      </a>
+    </article>
+
+    <article class="tile">
+      <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>About</h2>
+      <p class="ts">Who I am and how I work.</p>
+      <p>A Technical VA who brings structure to busy workflows: updated records, tracked tasks and follow-ups that don't get missed.</p>
+      <p>As a Desktop Support Engineer, I handled 40+ requests a day and followed each one until it was closed.</p>
+      <a class="more" href="#about">Read more →</a>
+    </article>
+
+    <article class="tile glance" aria-label="Quick facts">
+      <h2 class="th">At a glance</h2>
+      <dl>
+        <div><dt><span data-count="40">40</span>+</dt><dd>support requests handled daily</dd></div>
+        <div><dt><span data-count="850">850</span>+</dt><dd>computers set up in total</dd></div>
+        <div><dt><span data-count="540">540</span>+</dt><dd>weekend IT projects completed</dd></div>
+        <div><dt><span data-count="6">6</span></dt><dd>apps built, one used daily in a small business</dd></div>
+      </dl>
+    </article>
+
+    <article class="tile">
+      <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 9L12 4 2 9l10 5 10-5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>Credentials</h2>
+      <div class="cred">
+        <span class="seal"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></svg></span>
+        <strong>BS Information Technology</strong>
+        <span>STI College Las Piñas · Graduated 2024</span>
+      </div>
+      <div class="hands"><p>Hands-on IT</p><ul class="pills"><li>Active Directory</li><li>ServiceNow</li><li>Windows setup</li><li>Microsoft 365 admin</li><li>Basic networking</li></ul></div>
+    </article>
+
+    <article class="tile">
+      <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>Services</h2>
+      <p class="ts">Admin support, backed by IT experience.</p>
+      <ol class="numlist">
+        <li><a href="#services">Administrative support</a><span>01</span></li>
+        <li><a href="#services">Data entry &amp; spreadsheets</a><span>02</span></li>
+        <li><a href="#services">Email &amp; communication</a><span>03</span></li>
+        <li><a href="#services">Task &amp; project coordination</a><span>04</span></li>
+        <li><a href="#services">Documentation &amp; SOPs</a><span>05</span></li>
+        <li><a class="tech" href="#services">Tech setup &amp; troubleshooting</a><span>06</span></li>
+      </ol>
+    </article>
+
+    <article class="tile s2">
+      <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>Experience</h2>
+      <div class="jobs">
+        <div class="job"><div class="jt"><strong>Desktop Support Engineer L1</strong><span>Nov 2025 – Dec 2026</span></div><p class="co">EXL Service Philippines Inc., Pasay City</p><p>Handled 40+ requests a day by email, chat and remote sessions, logged in ServiceNow and followed to closure. Completed 540+ weekend IT projects.</p></div>
+        <div class="job"><div class="jt"><strong>IT Assistant</strong><span>Feb – May 2024</span></div><p class="co">Gx International Inc., Muntinlupa City</p><p>Organized spreadsheets and records in Excel and Google Sheets, and installed operating systems on 450+ computers with a repeatable process.</p></div>
+      </div>
+      <a class="more" href="#experience">Full experience →</a>
+    </article>
+
+    <article class="tile s2">
+      <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>Work samples</h2>
+      <p class="ts">Demonstration projects with made-up data, not client work. Click one to preview or download.</p>
+      <div class="samplelinks" id="sampleLinks"></div>
+    </article>
+
+    <article class="tile s2">
+      <h2 class="th"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12l-8 8-9-9V3h8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span>Monthly packages</h2>
+      <p class="ts">Scope and hours agreed before we start. Prices in USD.</p>
+      <div class="minipk">
+        <a href="#packages"><strong>Essential</strong><b>$500</b><span>Routine admin and basic tool support</span></a>
+        <a href="#packages" class="pop"><strong>Professional <em>Popular</em></strong><b>$650</b><span>Consistent admin and follow-through</span></a>
+        <a href="#packages"><strong>Executive &amp; Ops</strong><b>$800</b><span>Broader admin, ops and IT help</span></a>
+      </div>
+      <a class="more" href="#packages">Compare packages →</a>
+    </article>
+  </div>
 </section>
 
-<section id="about" class="wrap">
+<section id="about" class="panel">
   <h2>About me</h2>
   <p>I’m a Technical Virtual Assistant who brings structure to busy workflows: updated records, tracked tasks, and follow-ups that don’t get missed. In my last role as a Desktop Support Engineer, I handled 40+ requests a day and followed up until each one was closed. I’m looking for a remote role as a Virtual Assistant, Administrative Assistant, or Admin Project Coordinator.</p>
   <p>I also build my own tools with AI-assisted development. My loan management app is used every day in a small, family-run lending business. I gathered the owner's rules step by step, tested every change on practice data, and wrote a simple user guide.</p>
   <p>I work comfortably in Microsoft 365, Excel, Google Workspace, and ServiceNow, and I use Claude and ChatGPT for drafting and research, always checking the results myself. I bring a practical mindset, attention to detail, and a calm approach when challenges come up.</p>
 </section>
 
-<section id="services" class="wrap">
+<section id="services" class="panel">
   <h2>Services</h2>
   <p class="sub">Admin and back-office support, backed by hands-on IT experience.</p>
   <div class="grid">
-    <article class="card"><h3>Administrative support</h3><p>Document prep, file organization, recordkeeping, and routine admin tasks.</p></article>
-    <article class="card"><h3>Data entry and spreadsheets</h3><p>Accurate data entry, spreadsheet updates, and organized records.</p></article>
-    <article class="card"><h3>Email and communication support</h3><p>Organizing requests, drafting clear replies, and tracking follow-ups.</p></article>
-    <article class="card"><h3>Task and project coordination</h3><p>Task trackers, deadline monitoring, and action items.</p></article>
-    <article class="card"><h3>Documentation and SOPs</h3><p>Step-by-step guides and organized reference materials.</p></article>
-    <article class="card"><h3>Back-office and operations support</h3><p>Recordkeeping, workflow tracking, and general operations help.</p></article>
-    <article class="card"><p class="tag">Technical</p><h3>Tech setup and troubleshooting</h3><p>Account, device, and app setup, everyday troubleshooting, and ticket and asset tracking.</p></article>
-    <article class="card"><p class="tag">Technical</p><h3>Everyday tools support</h3><p>Staying organized in the tools you already use, like Microsoft 365, Excel, Google Workspace, Slack, Zoom, Asana, and Trello.</p></article>
-    <article class="card"><p class="tag">Technical</p><h3>AI-assisted research and drafting</h3><p>Faster drafts, summaries, and research with Claude and ChatGPT, always reviewed by me.</p></article>
+    <article class="card"><p class="num">01</p><h3>Administrative support</h3><p>Document prep, file organization, recordkeeping, and routine admin tasks.</p></article>
+    <article class="card"><p class="num">02</p><h3>Data entry and spreadsheets</h3><p>Accurate data entry, spreadsheet updates, and organized records.</p></article>
+    <article class="card"><p class="num">03</p><h3>Email and communication support</h3><p>Organizing requests, drafting clear replies, and tracking follow-ups.</p></article>
+    <article class="card"><p class="num">04</p><h3>Task and project coordination</h3><p>Task trackers, deadline monitoring, and action items.</p></article>
+    <article class="card"><p class="num">05</p><h3>Documentation and SOPs</h3><p>Step-by-step guides and organized reference materials.</p></article>
+    <article class="card"><p class="num">06</p><h3>Back-office and operations support</h3><p>Recordkeeping, workflow tracking, and general operations help.</p></article>
+    <article class="card tech"><p class="tag">Technical</p><h3>Tech setup and troubleshooting</h3><p>Account, device, and app setup, everyday troubleshooting, and ticket and asset tracking.</p></article>
+    <article class="card tech"><p class="tag">Technical</p><h3>Everyday tools support</h3><p>Staying organized in the tools you already use, like Microsoft 365, Excel, Google Workspace, Slack, Zoom, Asana, and Trello.</p></article>
+    <article class="card tech"><p class="tag">Technical</p><h3>AI-assisted research and drafting</h3><p>Faster drafts, summaries, and research with Claude and ChatGPT, always reviewed by me.</p></article>
   </div>
 </section>
 
-<section id="skills" class="wrap">
+<section id="skills" class="panel">
   <h2>Skills and tools</h2>
   <p class="sub">Admin and IT support skills, plus technical skills from building real apps.</p>
   <div class="cols">
@@ -86,7 +203,19 @@
   </div>
 </section>
 
-<section id="experience" class="wrap narrow">
+<section id="apps" class="panel">
+  <h2>Apps I've built</h2>
+  <p class="sub">Real apps I built with Claude as my coding partner, most of them solving a problem I or my family had. Click one to see more.</p>
+  <div class="apps" id="appList"></div>
+</section>
+
+<section id="work" class="panel">
+  <h2>Work samples</h2>
+  <p class="sub">Demonstration projects made for this portfolio, using made-up data. Not client work.</p>
+  <div class="grid" id="projects"></div>
+</section>
+
+<section id="experience" class="panel">
   <h2>Work experience</h2>
   <ol class="timeline">
     <li>
@@ -119,26 +248,14 @@
   <p>Bachelor of Science in Information Technology, STI College Las Piñas. Graduated August 2024.</p>
 </section>
 
-<section id="apps" class="wrap">
-  <h2>Apps I've built</h2>
-  <p class="sub">Real apps I built with Claude as my coding partner, most of them solving a problem I or my family had. Click one to see more.</p>
-  <div class="apps" id="appList"></div>
-</section>
-
-<section id="work" class="wrap">
-  <h2>Work samples</h2>
-  <p class="sub">Demonstration projects made for this portfolio, using made-up data. Not client work.</p>
-  <div class="grid" id="projects"></div>
-</section>
-
-<section id="packages" class="wrap">
+<section id="packages" class="panel">
   <h2>Monthly packages</h2>
   <p class="sub">Monthly packages for ongoing administrative and technical support.</p>
   <div class="grid pkgs"><article class="card pkg"><h3>Essential Support</h3><p class="pos">For routine admin tasks and basic tool support.</p><p class="price"><strong>$500</strong> USD / month</p><ul><li>General administrative assistance</li><li>Data entry and spreadsheet updates</li><li>File and document organization</li><li>Email organization and follow-ups</li><li>Basic task tracking and status updates</li><li>Accurate recordkeeping</li><li>Basic app and account setup help</li></ul><a class="btn ghost" href="mailto:edwardmoncera2026@gmail.com?subject=Inquiry%3A%20Essential%20Support%20(500%20USD%2Fmonth)&amp;body=Hello%20Edward%2C%0A%0AI%27m%20interested%20in%20the%20Essential%20Support%20package.%20I%27d%20like%20to%20discuss%20scope%20and%20next%20steps.%0A%0AThank%20you.">Discuss this package</a></article><article class="card pkg pop"><p class="badge">Most popular</p><h3>Professional Support</h3><p class="pos">For consistent admin support and follow-through.</p><p class="price"><strong>$650</strong> USD / month</p><ul><li>Everything in Essential</li><li>Administrative workflow coordination</li><li>Project and task tracker upkeep</li><li>Meeting notes and action items</li><li>Documentation and SOP preparation</li><li>Spreadsheet organization and reporting</li><li>AI-assisted drafting, reviewed by me</li><li>Follow-up reminders and progress updates</li></ul><a class="btn" href="mailto:edwardmoncera2026@gmail.com?subject=Inquiry%3A%20Professional%20Support%20(650%20USD%2Fmonth)&amp;body=Hello%20Edward%2C%0A%0AI%27m%20interested%20in%20the%20Professional%20Support%20package.%20I%27d%20like%20to%20discuss%20scope%20and%20next%20steps.%0A%0AThank%20you.">Discuss this package</a></article><article class="card pkg"><h3>Executive &amp; Operations Support</h3><p class="pos">For broader admin, operations, and technical support.</p><p class="price"><strong>$800</strong> USD / month</p><ul><li>Everything in Professional</li><li>Advanced task and project coordination</li><li>Deadline and deliverable tracking</li><li>Process documentation</li><li>Records and reporting support</li><li>Cross-task follow-ups and priorities</li><li>Regular progress summaries</li><li>Everyday IT help for your team's tools</li><li>Data cleanup and light automation</li></ul><a class="btn ghost" href="mailto:edwardmoncera2026@gmail.com?subject=Inquiry%3A%20Executive%20%26%20Operations%20Support%20(800%20USD%2Fmonth)&amp;body=Hello%20Edward%2C%0A%0AI%27m%20interested%20in%20the%20Executive%20%26%20Operations%20Support%20package.%20I%27d%20like%20to%20discuss%20scope%20and%20next%20steps.%0A%0AThank%20you.">Discuss this package</a></article></div>
   <p class="note">Packages can be tailored to your needs. Scope, hours, and deliverables are agreed before starting. Technical help covers everyday tools, accounts, and devices, not server or network engineering. Prices in USD.</p>
 </section>
 
-<section id="workflow" class="wrap narrow">
+<section id="workflow" class="panel">
   <h2>How I work</h2>
   <ol class="steps">
     <li><strong>Understand the task.</strong> Confirm what's needed and what a good result looks like.</li>
@@ -150,13 +267,17 @@
   </ol>
 </section>
 
-<section id="contact" class="wrap narrow contact">
-  <h2>Contact</h2>
-  <p>Hiring for a remote admin or virtual assistant role, or need tasks supported? I'd be glad to hear from you.</p>
+<section id="contact" class="contact">
+  <div>
+    <h2>Need a reliable assistant for admin and tech?</h2>
+    <p>Hiring for a remote admin or virtual assistant role, or need tasks supported? I'd be glad to hear from you.</p>
+  </div>
   <p class="cta"><a class="btn" href="mailto:edwardmoncera2026@gmail.com?subject=Hello%20Edward">edwardmoncera2026@gmail.com</a> <a class="btn ghost" href="https://www.linkedin.com/in/edward-moncera/" target="_blank" rel="noopener">LinkedIn profile</a></p>
 </section>
+
+<footer><p>Edward Moncera. Sample projects are demonstrations created for this portfolio.</p></footer>
 </main>
-<footer class="wrap"><p>Edward Moncera. Sample projects are demonstrations created for this portfolio.</p></footer>
+</div>
 
 <dialog id="modal" aria-labelledby="mTitle">
   <button class="close" aria-label="Close">Close</button>
