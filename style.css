@@ -5,13 +5,13 @@
   --bg:#F3EFE7;--card:#FFFDF9;--soft:#F7F4EE;--line:#E4DED2;--line2:#EEE9DF;
   --ink:#1F2430;--text:#2E323A;--body:#4A4E57;--mute:#5D6068;--faint:#6F727A;
   --acc:#22344D;--on-acc:#FFFFFF;--acc-soft:#EEF1F5;--on-acc-mute:#D3DCE8;--acc-glass:rgba(255,255,255,.08);
-  --teal:#0F766E;--teal-soft:#E3EFEC;--hi-bg:#22344D;--hi-ink:#FFFFFF;--hi-num:#FFFFFF;--hi-mute:#D3DCE8;--hi-glass:rgba(255,255,255,.08);--hi-btn:#FFFFFF;--hi-btn-ink:#22344D;--shadow:0 12px 28px -22px rgba(34,52,77,.35);--shadow-lift:0 18px 34px -20px rgba(34,52,77,.45);
+  --teal:#0F766E;--teal-soft:#E3EFEC;--dotc:rgba(34,52,77,.2);--glow1:rgba(15,118,110,.2);--glow2:rgba(34,52,77,.16);--hi-bg:#22344D;--hi-ink:#FFFFFF;--hi-num:#FFFFFF;--hi-mute:#D3DCE8;--hi-glass:rgba(255,255,255,.08);--hi-btn:#FFFFFF;--hi-btn-ink:#22344D;--shadow:0 12px 28px -22px rgba(34,52,77,.35);--shadow-lift:0 18px 34px -20px rgba(34,52,77,.45);
   --serif:"Source Serif 4",Georgia,"Times New Roman",serif;--sans:Inter,"Segoe UI",system-ui,-apple-system,Helvetica,Arial,sans-serif}
 :root[data-theme=dark]{color-scheme:dark;
   --bg:#070D1A;--card:#0F1A2E;--soft:#0B1526;--line:#22314D;--line2:#1C2A44;
   --ink:#EAF2FB;--text:#D2DCE8;--body:#AEBBCC;--mute:#93A3B8;--faint:#8495AD;
   --acc:#7DD3FC;--on-acc:#0B1220;--acc-soft:#16263F;--on-acc-mute:#173A55;--acc-glass:rgba(11,18,32,.08);
-  --teal:#5EEAD4;--teal-soft:rgba(94,234,212,.12);--hi-bg:#13294A;--hi-ink:#EAF2FB;--hi-num:#7DD3FC;--hi-mute:#B9C6D6;--hi-glass:rgba(125,211,252,.08);--hi-btn:#7DD3FC;--hi-btn-ink:#0B1220;--shadow:0 12px 28px -18px rgba(0,0,0,.7);--shadow-lift:0 18px 34px -16px rgba(0,0,0,.8)}
+  --teal:#5EEAD4;--teal-soft:rgba(94,234,212,.12);--dotc:rgba(125,211,252,.16);--glow1:rgba(125,211,252,.16);--glow2:rgba(129,140,248,.18);--hi-bg:#13294A;--hi-ink:#EAF2FB;--hi-num:#7DD3FC;--hi-mute:#B9C6D6;--hi-glass:rgba(125,211,252,.08);--hi-btn:#7DD3FC;--hi-btn-ink:#0B1220;--shadow:0 12px 28px -18px rgba(0,0,0,.7);--shadow-lift:0 18px 34px -16px rgba(0,0,0,.8)}
 
 *{box-sizing:border-box}
 html{scroll-padding-top:40px}
@@ -20,6 +20,10 @@ main>section[hidden]{display:none!important}
 @keyframes viewin{from{opacity:0;transform:translateY(6px)}}
 main h1:focus,main h2:focus{outline:none}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--sans)}
+/* Background: faint dot grid plus two soft glows that drift slowly */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background-image:radial-gradient(var(--dotc) 1.2px,transparent 1.6px);background-size:24px 24px;-webkit-mask-image:radial-gradient(ellipse 110% 85% at 65% 10%,#000 25%,transparent 80%);mask-image:radial-gradient(ellipse 110% 85% at 65% 10%,#000 25%,transparent 80%)}
+body::after{content:"";position:fixed;inset:-20%;z-index:-2;pointer-events:none;background:radial-gradient(38% 34% at 78% 18%,var(--glow1),transparent 70%),radial-gradient(34% 30% at 22% 82%,var(--glow2),transparent 70%);animation:drift 40s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate3d(0,0,0) scale(1)}50%{transform:translate3d(-4%,3%,0) scale(1.06)}100%{transform:translate3d(3%,-3%,0) scale(1.02)}}
 h1,h2,h3,h4{color:var(--ink);line-height:1.2;margin:0 0 .5em}
 h3{font-size:1.15rem}
 p{margin:0 0 .8em}
@@ -281,6 +285,7 @@ dialog::backdrop{background:rgba(10,15,25,.6)}
 @media (prefers-reduced-motion:reduce){
   .js .reveal{opacity:1;transform:none;transition:none}
   .dot{animation:none}
+  body::after{animation:none}
   .track{animation:none;width:auto}.track ul[aria-hidden]{display:none}.track ul{flex-wrap:wrap;gap:12px 26px;padding:0}.marquee{-webkit-mask-image:none;mask-image:none}
   .tile:hover,.card:hover,.btn:hover,.logos li:hover,.socials a:hover,.theme:hover{transform:none}
   .shot img,.shotbox img{transition:none}
