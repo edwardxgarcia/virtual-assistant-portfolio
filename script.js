@@ -310,3 +310,24 @@ document.documentElement.classList.add("js");
   show(location.hash.slice(1),false);
   addEventListener("load",()=>setTimeout(()=>window.scrollTo(0,0),0));
 })();
+
+// Creative work: image viewer with previous/next, and one video playing at a time.
+(function(){
+  const lb=document.getElementById("lightbox");if(!lb)return;
+  const img=document.getElementById("lbImg"),cap=document.getElementById("lbCap");
+  let items=[],k=0;
+  function show(i){k=(i+items.length)%items.length;const b=items[k];img.src=b.dataset.zoom;img.alt=b.dataset.cap;cap.textContent=b.dataset.cap;}
+  document.getElementById("creative").addEventListener("click",e=>{
+    const b=e.target.closest("[data-zoom]");if(!b)return;
+    items=[...document.querySelectorAll('#creative [data-group="'+b.dataset.group+'"]')];
+    show(items.indexOf(b));lb.showModal();});
+  document.getElementById("lbPrev").onclick=()=>show(k-1);
+  document.getElementById("lbNext").onclick=()=>show(k+1);
+  lb.querySelector(".close").onclick=()=>lb.close();
+  lb.addEventListener("click",e=>{if(e.target===lb)lb.close();});
+  lb.addEventListener("keydown",e=>{if(e.key==="ArrowRight")show(k+1);if(e.key==="ArrowLeft")show(k-1);});
+  const vids=[...document.querySelectorAll("#creative video")];
+  vids.forEach(v=>v.addEventListener("play",()=>vids.forEach(o=>{if(o!==v)o.pause();})));
+  document.addEventListener("click",e=>{if(e.target.closest('#nav a, a[href^="#"]'))vids.forEach(v=>v.pause());});
+  addEventListener("popstate",()=>vids.forEach(v=>v.pause()));
+})();
